@@ -1,0 +1,95 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{lmodern}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[eulergreek]{sansmath}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\definecolor{ink}{HTML}{1F1F1F}
+\definecolor{red}{HTML}{C8462A}
+\definecolor{blue}{HTML}{3F5FB5}
+\definecolor{lightblue}{HTML}{9FB0E0}
+\definecolor{dark}{HTML}{3D3D3D}
+\definecolor{lightgray}{HTML}{E6E6E6}
+\definecolor{muted}{HTML}{8A8A8A}
+\definecolor{line}{HTML}{5A5A5A}
+\definecolor{orange}{HTML}{EB6834}
+\newcommand{\hatcalR}{\hat{\mathcal{R}}}
+\begin{document}
+\sansmath
+\begin{tikzpicture}[x=0.32727pt, y=-0.32727pt, font=\sffamily\fontsize{6.6}{7}\selectfont\color{ink},
+  arr/.style={-{Stealth[length=3.2pt,width=2.6pt]}, line width=0.55pt, draw=line},
+  box/.style={draw=line, line width=0.55pt, rounded corners=2.2pt, fill=white, inner sep=2.2pt, font=\sffamily\bfseries\fontsize{6.6}{7}\selectfont},
+  lab/.style={font=\sffamily\bfseries\fontsize{6.7}{7}\selectfont}]
+\useasboundingbox (0, 0) rectangle (1109.6, 495);
+\node[anchor=west, inner sep=0pt, font=\sffamily\bfseries\fontsize{6.3}{7}\selectfont] at (35, 17) {Exploratory analysis};
+\node[anchor=west, inner sep=0pt, text=red, font=\sffamily\bfseries\fontsize{6.3}{7}\selectfont] at (790, 17) {Confirmatory analysis};
+\draw[line width=0.45pt, draw=dark] (35, 45) -- (35, 39) -- (782, 39) -- (782, 45);
+\draw[line width=0.45pt, draw=red] (790, 45) -- (790, 39) -- (1075, 39) -- (1075, 45);
+\fill[lightgray] (35, 47) -- (295, 47) -- (322, 74.5) -- (295, 102) -- (35, 102) -- cycle;
+\fill[blue] (330, 47) -- (755, 47) -- (782, 74.5) -- (755, 102) -- (330, 102) -- (357, 74.5) -- cycle;
+\fill[lightgray] (790, 47) -- (1075, 47) -- (1075, 102) -- (790, 102) -- (817, 74.5) -- cycle;
+\node[anchor=west, inner sep=0pt] at (47, 75) {\bfseries\fontsize{8.6}{9}\selectfont A\hspace{3.5pt}\fontsize{6.3}{7}\selectfont Warm-up exploration};
+\node[anchor=west, inner sep=0pt, text=white] at (370, 75) {\bfseries\fontsize{8.6}{9}\selectfont B\hspace{3.5pt}\fontsize{6.3}{7}\selectfont Adaptive expansion\hspace{4pt}\mdseries\color{lightblue!70!white} automatic};
+\node[anchor=west, inner sep=0pt] at (826, 75) {\bfseries\fontsize{8.6}{9}\selectfont C\hspace{3.5pt}\fontsize{6.3}{7}\selectfont Confirmation};
+\fill[lightgray] (35, 118) rectangle (322, 142);
+\fill[dark] (35, 118) rectangle (63, 142);
+\fill[lightgray] (330, 118) rectangle (780, 142);
+\fill[dark] (330, 118) rectangle (374, 142);
+\fill[lightblue] (374, 118) rectangle (510, 142);
+\foreach \x in {418, 446, 466, 480, 490, 498, 504} \draw[white, line width=0.45pt] (\x, 126) -- (\x, 142);
+\draw[red, line width=0.9pt] (510, 112) -- (510, 146);
+\fill[lightgray] (790, 118) rectangle (1075, 142);
+\fill[red] (902, 118) rectangle (1075, 142);
+\node[anchor=north west, inner sep=0pt, font=\sffamily\bfseries\itshape\fontsize{6.6}{7}\selectfont] at (35, 153) {J\textsubscript{\upshape 1}};
+\node[anchor=north west, inner sep=0pt, font=\sffamily\bfseries\itshape\fontsize{6.6}{7}\selectfont] at (372, 153) {J\textsubscript{k}};
+\node[anchor=north, inner sep=0pt, text=red, font=\sffamily\fontsize{7.2}{8}\selectfont] at (510, 151) {$\hat\tau$};
+\node[anchor=north west, inner sep=0pt, text=red, font=\sffamily\bfseries\itshape\fontsize{6.6}{7}\selectfont] at (902, 153) {J\textsuperscript{c}};
+\node[anchor=west, align=left, inner sep=0pt, font=\sffamily\bfseries\fontsize{7.3}{9.4}\selectfont] at (35, 355)
+  {Data-adaptive\\hypotheses\\specification};
+\draw[arr] (205, 355) -- (329, 355);
+\draw[line width=0.55pt, draw=line, rounded corners=7pt] (370, 340) -- (370, 247) -- (710, 247) -- (710, 323);
+\draw[line width=0.55pt, draw=line, rounded corners=7pt] (710, 387) -- (710, 463) -- (370, 463) -- (370, 372);
+\draw[arr] (370, 312) -- (370, 296);
+\draw[arr] (370, 420) -- (370, 404);
+\draw[arr] (409, 247) -- (427, 247);
+\draw[arr] (710, 296) -- (710, 312);
+\draw[arr] (658, 463) -- (640, 463);
+\node[box] at (368, 355) {Screen};
+\node[box] at (538, 247) {Estimate $\hat D_k$ and $\hat C_k$};
+\node[box] at (538, 463) {Expand pilot};
+\node[draw=line, line width=0.55pt, diamond, aspect=1.35, inner sep=1.2pt, fill=white,
+      font=\sffamily\bfseries\fontsize{6.6}{7}\selectfont] (stop) at (710, 355) {Stop?};
+\node[anchor=west, text=muted, font=\sffamily\fontsize{6.3}{7}\selectfont] at (713, 408) {no};
+\draw[line width=0.45pt, draw=muted] (430, 277) -- (430, 420) -- (652, 420);
+\draw[orange, line width=0.9pt] plot[smooth] coordinates {(445,284.8) (480,285.2) (513,285.8) (540,286.7) (562,288.1) (580,290.2) (595,293.3) (607,297.8) (616,304) (624,314)};
+\foreach \p in {(445,284.8),(480,285.2),(513,285.8),(540,286.7),(562,288.1),(580,290.2),(595,293.3),(607,297.8),(616,304)}
+  \draw[orange, line width=0.55pt, fill=white] \p circle (1.35pt);
+\node[anchor=north west, text=orange, inner sep=0pt] at (449, 298) {$\hat C_k$};
+\draw[blue, line width=0.9pt] plot[smooth] coordinates {(445,407) (480,374) (513,351) (540,334) (562,324) (580,319) (595,316) (607,315) (616,315) (624,314)};
+\foreach \p in {(445,407),(480,374),(513,351),(540,334),(562,324),(580,319),(595,316),(607,315),(616,315)}
+  \draw[blue, line width=0.55pt, fill=white] \p circle (1.35pt);
+\node[text=blue, inner sep=0pt] at (556, 354) {$\hat D_k$};
+\draw[red, line width=0.55pt, dash pattern=on 1.6pt off 1.3pt] (624, 314) -- (624, 420);
+\fill[red] (624, 314) circle (1.6pt);
+\node[anchor=north, text=red, inner sep=0pt, font=\sffamily\fontsize{7.2}{8}\selectfont] at (624, 427) {$\hat\tau$};
+\draw[-{Stealth[length=3.4pt,width=2.8pt]}, line width=0.75pt, draw=red] (stop.east) -- (787, 355);
+\node[anchor=south, text=red, font=\sffamily\bfseries\fontsize{6.6}{7}\selectfont, inner sep=1pt] at (765, 352) {yes};
+\node[anchor=west, inner sep=0pt, font=\sffamily\bfseries\fontsize{7.3}{8}\selectfont] at (788, 378) {FWER\,{$\le$}\,{$\alpha$}};
+\foreach \c in {0,...,9} {
+  \pgfmathsetmacro{\x}{788 + 23.2*\c}
+  \ifnum\c<7 \fill[red] (\x, 193) rectangle ++(16, 16); \else \draw[ink, line width=0.6pt] (\x+0.5, 193.5) rectangle ++(15, 15); \fi
+  \ifnum\c<6 \draw[ink, line width=0.6pt] (\x+0.5, 218.5) rectangle ++(15, 15); \else \fill[lightgray] (\x, 218) rectangle ++(16, 16); \fi
+  \fill[lightgray] (\x, 242) rectangle ++(16, 16);
+}
+\fill[red] (789, 277) rectangle ++(14, 14);
+\draw[ink, line width=0.6pt] (789.5, 297.5) rectangle ++(13, 13);
+\fill[lightgray] (789, 318) rectangle ++(14, 14);
+\node[anchor=west, text=red, inner sep=0pt, font=\sffamily\bfseries\fontsize{6.8}{7}\selectfont] at (809, 284) {rejected};
+\node[anchor=west, inner sep=0pt, font=\sffamily\fontsize{6.8}{7}\selectfont] at (809, 304) {not rejected};
+\node[anchor=west, text=muted, inner sep=0pt, font=\sffamily\fontsize{6.8}{7}\selectfont] at (809, 325) {screened out};
+\draw[line width=0.45pt, draw=ink] (892, 276) -- (896, 276) -- (896, 292) -- (892, 292);
+\node[anchor=west, inner sep=0pt, font=\sffamily\fontsize{7}{8}\selectfont] at (902, 284) {$\hatcalR=\mathcal{R}_{\hat\tau}$};
+\end{tikzpicture}
+\end{document}

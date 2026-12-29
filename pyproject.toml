@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adaplan"
+version = "0.1.0"
+description = "Adaptive sample splitting for large-scale testing of composite hypotheses"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    {name = "Yu Gui", email = "yugui@wharton.upenn.edu"},
+    {name = "Michal Engelman"},
+    {name = "Pamela Herd"},
+    {name = "Kamil Sicinski"},
+    {name = "Dylan Small"},
+    {name = "Zhimei Ren"},
+]
+dependencies = ["numpy>=2.0", "scipy>=1.13", "pandas>=2.2.2"]
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.8.4"]
+
+[project.urls]
+Repository = "https://github.com/yugjerry/adaptive-sample-splitting"
+Paper = "https://arxiv.org/abs/2612.44988"
+"R package" = "https://github.com/yugjerry/adaplan"
+
+[tool.setuptools]
+packages = ["adaplan"]
