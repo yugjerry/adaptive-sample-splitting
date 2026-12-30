@@ -8,6 +8,9 @@ x <- cohort$data
 exposure <- "zsesind_v2"
 covariates <- c("sex", "age")
 fields <- c(covariates, exposure)
+
+# Assess eligibility on all 64 measures (at least 52 observed per graduate).
+# On expert advice, omit the two appearance items only from the 62-outcome analysis.
 panel <- setdiff(names(x), fields)
 outcomes <- setdiff(panel, c("appearance_chg10_05", "appearance_chg5_06"))
 stopifnot(length(panel) == 64L, length(outcomes) == 62L)

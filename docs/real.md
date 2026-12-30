@@ -61,7 +61,7 @@ At each bound, the analysis has three steps.
 For each bound, the function prints the pilot size, the number of outcomes tested and the rejected outcomes.
 
 ```r
-for (gamma in c(1, 2, 9, 13)) analyze("nhanes", gamma, seed = 69)
+for (gamma in c(1, 2, 9, 13)) analyze("nhanes", gamma, seed = 50)
 ```
 
 For example, this is the NHANES output at $\Gamma = 2$.
@@ -88,8 +88,8 @@ They are a demonstration for one order of the pairs.
 
 | | Name in the data | $\Gamma = 1$ | $\Gamma = 2$ | $\Gamma = 9$ | $\Gamma = 13$ |
 | --- | --- | --- | --- | --- | --- |
-| Pilot pairs | | 27 | 83 | 35 | 35 |
-| Outcomes tested | | 40 | 4 | 3 | 3 |
+| Pilot pairs | | 27 | 39 | 39 | 31 |
+| Outcomes tested | | 39 | 12 | 3 | 2 |
 | Blood methylmercury | `o_LBXBGM` | greater | greater | greater | greater |
 | Total blood mercury | `o_LBXTHG` | greater | greater | greater | greater |
 | Blood inorganic mercury | `o_LBXIHG` | greater | greater | | |
@@ -98,13 +98,13 @@ They are a demonstration for one order of the pairs.
 ### Bangladesh floods
 
 ```r
-for (gamma in c(1, 1.5, 2.5, 4)) analyze("flood", gamma, seed = 65)
+for (gamma in c(1, 1.5, 2.5, 4)) analyze("flood", gamma, seed = 50)
 ```
 
 | | Name in the data | $\Gamma = 1$ | $\Gamma = 1.5$ | $\Gamma = 2.5$ | $\Gamma = 4$ |
 | --- | --- | --- | --- | --- | --- |
-| Pilot pairs | | 25 | 25 | 53 | 37 |
-| Outcomes tested | | 77 | 63 | 17 | 13 |
+| Pilot pairs | | 25 | 25 | 33 | 25 |
+| Outcomes tested | | 76 | 63 | 31 | 25 |
 | Days under flood water | `days.water` | greater | greater | greater | greater |
 | Flood-water depth | `ft.water` | greater | greater | greater | greater |
 | Days displaced from home | `days.away.home` | greater | greater | greater | greater |
@@ -113,8 +113,8 @@ for (gamma in c(1, 1.5, 2.5, 4)) analyze("flood", gamma, seed = 65)
 | Food price index | `food.price.idx` | greater | greater | | |
 | Value of credit taken | `credit.val` | greater | | | |
 | Food bought on credit per capita | `food.credit.val.pc` | greater | greater | | |
-| Budget share on pulses | `pulses.budget` | greater | greater | | |
-| Days ill | `days.ill` | greater | greater | | |
+| Budget share on pulses | `pulses.budget` | greater | | | |
+| Days ill | `days.ill` | greater | | | |
 | Food produced per capita | `food.produced.val.pc` | less | | | |
 
 ## Using your own study
@@ -127,7 +127,7 @@ Call `adaplan_dose()` with two inputs that have one row per pair.
 | `dr` | Outcome differences in the same direction, with one named column per outcome and `NA` for missing values |
 
 ```r
-fit <- adaplan_dose(dz, dr, gamma = 2, seed = 65)
+fit <- adaplan_dose(dz, dr, gamma = 2, seed = 50)
 fit
 ```
 
